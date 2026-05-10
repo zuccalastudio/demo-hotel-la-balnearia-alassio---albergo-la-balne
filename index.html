@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel La Balnearia Alassio — Alassio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sage:       #3D6B4F;
+      --sage-mid:   #507A60;
+      --sage-light: #6B8F5E;
+      --terra:      #C4602A;
+      --terra-dark: #A04E22;
+      --cream:      #F5EFE4;
+      --cream-dark: #EAE1D0;
+      --brown:      #1E1408;
+      --brown-mid:  #3A2C1A;
+      --text:       #2D2418;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─────────────── NAV ─────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.4rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.45s ease, box-shadow 0.45s ease;
+    }
+    nav.scrolled {
+      background: var(--cream);
+      box-shadow: 0 2px 24px rgba(30,20,8,.1);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      color: var(--brown);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-logo svg { width: 26px; height: 26px; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      font-size: .84rem;
+      font-weight: 400;
+      color: var(--brown);
+      text-decoration: none;
+      letter-spacing: .02em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--terra); }
+    .nav-cta {
+      background: var(--terra) !important;
+      color: white !important;
+      padding: .5rem 1.4rem !important;
+      border-radius: 50px;
+      font-weight: 500 !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--terra-dark) !important; }
+
+    /* ─────────────── HERO ─────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      min-height: 100vh;
+    }
+
+    .hero-left {
+      background: var(--sage);
+      padding: 8rem 3.5rem 5rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-eyebrow {
+      font-size: .72rem;
+      letter-spacing: .2em;
+      color: rgba(255,255,255,.55);
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+    }
+    .hero-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(2.8rem, 4.5vw, 4rem);
+      font-style: italic;
+      font-weight: 400;
+      color: white;
+      line-height: 1.12;
+      margin-bottom: 1.6rem;
+    }
+    .hero-sub {
+      font-size: .98rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,.78);
+      max-width: 360px;
+      margin-bottom: 2.8rem;
+      font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-terra {
+      background: var(--terra);
+      color: white;
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: background .2s, transform .2s;
+      display: inline-block;
+    }
+    .btn-terra:hover { background: var(--terra-dark); transform: translateY(-2px); }
+
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,.45);
+      color: white;
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 400;
+      transition: all .2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: white; background: rgba(255,255,255,.1); }
+
+    .hero-right {
+      background: var(--cream);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-photos { position: relative; width: 85%; height: 82%; }
+
+    .photo-main {
+      position: absolute;
+      top: 5%; right: 0;
+      width: 72%; height: 82%;
+      border-radius: 58% 42% 52% 48% / 44% 56% 38% 62%;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(30,20,8,.22);
+    }
+    .photo-main img {
+      width: 100%; height: 100%; object-fit: cover;
+      animation: kb 14s ease-in-out infinite alternate;
+    }
+    .photo-secondary {
+      position: absolute;
+      bottom: 4%; left: 0;
+      width: 48%; height: 50%;
+      border-radius: 44% 56% 38% 62% / 58% 42% 52% 48%;
+      overflow: hidden;
+      transform: rotate(-7deg);
+      box-shadow: 0 16px 48px rgba(30,20,8,.28);
+      border: 5px solid white;
+    }
+    .photo-secondary img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─────────────── STATS STRIP ─────────────── */
+    .stats-strip {
+      background: var(--cream-dark);
+      padding: 2.8rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stat-item { text-align: center; padding: 0 4.5rem; }
+    .stat-item + .stat-item { border-left: 1px solid rgba(30,20,8,.18); }
+    .stat-num {
+      font-family: 'Lora', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--sage);
+      display: block;
+      margin-bottom: .3rem;
+    }
+    .stat-label {
+      font-size: .74rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      font-weight: 400;
+    }
+
+    /* ─────────────── STORIA ─────────────── */
+    .storia {
+      background: var(--cream);
+      padding: 7rem 4rem 7rem 4.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .storia-quote { position: relative; padding: 2rem 0 0 1rem; }
+    .quote-mark {
+      font-family: 'Lora', serif;
+      font-size: 10rem;
+      line-height: .7;
+      color: var(--terra);
+      opacity: .25;
+      position: absolute;
+      top: -1rem; left: -2rem;
+      font-style: italic;
+      pointer-events: none;
+      user-select: none;
+    }
+    .quote-text {
+      font-family: 'Lora', serif;
+      font-size: 1.45rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--brown);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 1.5rem;
+    }
+    .quote-sig {
+      font-size: .84rem;
+      color: var(--terra);
+      font-weight: 500;
+      letter-spacing: .04em;
+    }
+    .storia-photo {
+      border-radius: 48% 52% 42% 58% / 54% 46% 54% 46%;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: 0 28px 64px rgba(30,20,8,.14);
+    }
+    .storia-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ─────────────── SHARED ─────────────── */
+    .section-eyebrow {
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--terra);
+      font-weight: 500;
+      margin-bottom: .7rem;
+    }
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+      font-weight: 600;
+      color: var(--brown);
+      line-height: 1.2;
+    }
+
+    /* ─────────────── WAVE ─────────────── */
+    .wave { display: block; width: 100%; height: 60px; }
+
+    /* ─────────────── CAMERE ─────────────── */
+    .camere { background: white; padding: 7rem 4rem; }
+    .camere-header { text-align: center; margin-bottom: 4rem; }
+    .camere-header .section-title { margin-top: .5rem; }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .room-card {
+      background: var(--cream);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: box-shadow .35s, transform .35s;
+    }
+    .room-card:hover {
+      box-shadow: 0 22px 52px rgba(30,20,8,.14);
+      transform: translateY(-5px);
+    }
+    .room-img { height: 230px; overflow: hidden; }
+    .room-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .55s ease;
+    }
+    .room-card:hover .room-img img { transform: scale(1.06); }
+    .room-body { padding: 1.6rem; }
+    .room-name {
+      font-family: 'Lora', serif;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: .55rem;
+    }
+    .room-desc {
+      font-size: .87rem;
+      line-height: 1.65;
+      color: #5A4A3A;
+      margin-bottom: 1.1rem;
+    }
+    .room-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .room-price {
+      background: var(--terra);
+      color: white;
+      padding: .28rem .9rem;
+      border-radius: 50px;
+      font-size: .78rem;
+      font-weight: 500;
+    }
+    .room-link {
+      color: var(--sage);
+      text-decoration: none;
+      font-size: .87rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .room-link:hover { color: var(--terra); }
+
+    /* ─────────────── CUCINA ─────────────── */
+    .cucina { display: grid; grid-template-columns: 60% 40%; min-height: 560px; }
+    .cucina-img { overflow: hidden; }
+    .cucina-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 10s ease; }
+    .cucina-img:hover img { transform: scale(1.04); }
+    .cucina-text {
+      background: var(--sage);
+      padding: 5rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .cucina-text .section-eyebrow { color: rgba(255,255,255,.55); }
+    .cucina-text .section-title { color: white; font-style: italic; margin-bottom: .5rem; }
+    .cucina-text p {
+      color: rgba(255,255,255,.78);
+      font-size: .94rem;
+      line-height: 1.78;
+      font-weight: 300;
+    }
+    .cucina-text p + p { margin-top: -.2rem; }
+    .btn-outline-white {
+      border: 1.5px solid rgba(255,255,255,.6);
+      color: white;
+      padding: .8rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: .88rem;
+      display: inline-block;
+      margin-top: .5rem;
+      transition: all .2s;
+      align-self: flex-start;
+    }
+    .btn-outline-white:hover { background: white; color: var(--sage); border-color: white; }
+
+    /* ─────────────── ESPERIENZE ─────────────── */
+    .esperienze { background: var(--cream); padding: 7rem 4rem; }
+    .esperienze-header { text-align: center; margin-bottom: 4rem; }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .exp-card {
+      background: white;
+      border-radius: 18px;
+      padding: 2rem 2rem 1.8rem;
+      transition: box-shadow .3s;
+    }
+    .exp-card:hover { box-shadow: 0 12px 32px rgba(30,20,8,.1); }
+    .exp-icon { font-size: 2.4rem; margin-bottom: .9rem; display: block; }
+    .exp-name {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: .45rem;
+    }
+    .exp-desc { font-size: .87rem; color: #5A4A3A; line-height: 1.62; }
+
+    /* ─────────────── TESTIMONIANZE ─────────────── */
+    .testimonianze { background: var(--cream-dark); padding: 7rem 4rem; }
+    .testi-header { text-align: center; margin-bottom: 4rem; }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .testi-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 4px 22px rgba(30,20,8,.06);
+    }
+    .testi-stars { color: var(--terra); font-size: .95rem; margin-bottom: 1rem; letter-spacing: .1em; }
+    .testi-text {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: .97rem;
+      line-height: 1.72;
+      color: var(--brown);
+      margin-bottom: 1.2rem;
+    }
+    .testi-author { font-size: .82rem; font-weight: 600; color: var(--terra); }
+    .testi-origin { font-size: .76rem; color: #998878; margin-top: .15rem; }
+
+    /* ─────────────── CONTATTI ─────────────── */
+    .contatti {
+      background: var(--terra);
+      padding: 7rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .contatti-info .section-eyebrow { color: rgba(255,255,255,.55); margin-bottom: 1rem; }
+    .contatti-info h2 {
+      font-family: 'Lora', serif;
+      font-size: 2.2rem;
+      font-style: italic;
+      color: white;
+      margin-bottom: 2.5rem;
+      line-height: 1.2;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .contact-item .ci-icon { font-size: 1.2rem; margin-top: .1rem; flex-shrink: 0; }
+    .contact-item strong {
+      display: block;
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      margin-bottom: .15rem;
+    }
+    .contact-item p { color: rgba(255,255,255,.92); font-size: .92rem; }
+
+    .booking-form {
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 2.5rem;
+      border: 1px solid rgba(255,255,255,.2);
+    }
+    .booking-form h3 {
+      font-family: 'Lora', serif;
+      font-size: 1.28rem;
+      color: white;
+      margin-bottom: 1.6rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block;
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      margin-bottom: .4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.28);
+      color: white;
+      padding: .7rem 1rem;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .87rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.42); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: rgba(255,255,255,.7); }
+    .form-group select option { color: var(--brown); background: white; }
+    .form-group textarea { resize: none; }
+    .btn-submit {
+      width: 100%;
+      background: white;
+      color: var(--terra);
+      border: none;
+      padding: 1rem;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: .5rem;
+      transition: background .2s, transform .2s;
+    }
+    .btn-submit:hover { background: var(--cream); transform: translateY(-2px); }
+
+    /* ─────────────── FOOTER ─────────────── */
+    footer {
+      background: var(--brown);
+      padding: 4rem 4.5rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .footer-brand .nav-logo { color: white; }
+    .footer-tagline {
+      font-size: .86rem;
+      color: rgba(255,255,255,.42);
+      margin-top: .8rem;
+      line-height: 1.65;
+    }
+    .footer-col h4 {
+      font-size: .7rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col a {
+      display: block;
+      color: rgba(255,255,255,.62);
+      text-decoration: none;
+      font-size: .87rem;
+      margin-bottom: .55rem;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--terra); }
+    .footer-bottom {
+      background: var(--brown);
+      padding: 1.5rem 4.5rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: .76rem;
+      color: rgba(255,255,255,.28);
+      text-align: center;
+    }
+
+    /* ─────────────── ANIMATIONS ─────────────── */
+    @keyframes kb {
+      from { transform: scale(1); }
+      to   { transform: scale(1.08); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─────────────── RESPONSIVE ─────────────── */
+    @media (max-width: 960px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links li:not(:last-child) { display: none; }
+
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 8rem 2.5rem 4rem; }
+      .hero-right { min-height: 420px; }
+
+      .stats-strip { flex-wrap: wrap; gap: 0; padding: 2.5rem 2rem; }
+      .stat-item { padding: 1.5rem 2.5rem; }
+      .stat-item + .stat-item { border-left: none; border-top: 1px solid rgba(30,20,8,.12); }
+
+      .storia { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 2.5rem; }
+
+      .camere { padding: 4rem 2rem; }
+      .rooms-grid { grid-template-columns: 1fr; }
+
+      .cucina { grid-template-columns: 1fr; }
+      .cucina-img { min-height: 300px; }
+      .cucina-text { padding: 3rem 2.5rem; }
+
+      .esperienze { padding: 4rem 2rem; }
+      .exp-grid { grid-template-columns: 1fr; }
+
+      .testimonianze { padding: 4rem 2rem; }
+      .testi-grid { grid-template-columns: 1fr; }
+
+      .contatti { grid-template-columns: 1fr; padding: 4rem 2.5rem; gap: 3rem; }
+
+      footer { grid-template-columns: 1fr; padding: 3rem 2.5rem; }
+      .footer-bottom { padding: 1.5rem 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 3C10 7 5 11 5 15.5C5 20.2 9.2 24 14 24s9-3.8 9-8.5C23 11 18 7 14 3z" fill="#3D6B4F"/>
+      <path d="M14 3C14 9 11.5 15 14 20" stroke="#6B8F5E" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M14 11C16 13 18 14 18 14" stroke="#A8C9A0" stroke-width="1" stroke-linecap="round"/>
+      <path d="M14 15C12 17 10 18 10 18" stroke="#A8C9A0" stroke-width="1" stroke-linecap="round"/>
+    </svg>
+    Hotel La Balnearia Alassio
+  </a>
+  <ul class="nav-links">
+    <li><a href="#storia">Storia</a></li>
+    <li><a href="#camere">Camere</a></li>
+    <li><a href="#cucina">Cucina</a></li>
+    <li><a href="#contatti" class="nav-cta">Prenota</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Liguria · Alassio</p>
+    <h1 class="hero-title">Benvenuti<br>a casa nostra</h1>
+    <p class="hero-sub">Nel cuore delle colline senesi, la famiglia Bianchi vi accoglie da tre generazioni con calore autentico, cucina di stagione e dodici camere che profumano di casa.</p>
+    <div class="hero-btns">
+      <a href="#contatti" class="btn-terra">Prenota ora</a>
+      <a href="#storia" class="btn-ghost">Scopri la storia →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photos">
+      <div class="photo-main">
+        <img src="https://images.unsplash.com/photo-1568495248636-6432b97bd949?w=900&q=85" alt="Hotel La Balnearia Alassio" loading="eager">
+      </div>
+      <div class="photo-secondary">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=85" alt="Liguria" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <span class="stat-num">Dal 1952</span>
+    <span class="stat-label">Con amore</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num">3</span>
+    <span class="stat-label">Generazioni</span>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-num">12</span>
+    <span class="stat-label">Camere</span>
+  </div>
+</div>
+
+<!-- WAVE DIVIDER -->
+<div style="background:white;margin-top:-1px;line-height:0">
+  <svg class="wave" viewBox="0 0 1440 55" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,28 C180,55 360,0 540,28 C720,56 900,0 1080,28 C1260,56 1350,14 1440,28 L1440,0 L0,0 Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- ═══ STORIA ═══ -->
+<section class="storia" id="storia">
+  <div class="storia-quote reveal">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">Ogni ospite che varca la nostra soglia è per noi un amico ritrovato. Portiamo avanti la tradizione di nonno Aldo con lo stesso amore di sempre: la pasta fresca ogni mattina, il vino dal vigneto di fianco, il fuoco acceso d'inverno.</p>
+    <p class="quote-sig">— La Famiglia Bianchi, Alassio</p>
+  </div>
+  <div class="storia-photo reveal">
+    <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=900&q=85" alt="La locanda" loading="lazy">
+  </div>
+</section>
+
+<!-- WAVE DIVIDER 2 -->
+<div style="background:var(--cream);margin-bottom:-1px;line-height:0">
+  <svg class="wave" viewBox="0 0 1440 55" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,0 L1440,0 L1440,28 C1260,0 1080,55 900,28 C720,1 540,55 360,28 C180,1 90,42 0,28 Z" fill="white"/>
+  </svg>
+</div>
+
+<!-- ═══ CAMERE ═══ -->
+<section class="camere" id="camere">
+  <div class="camere-header">
+    <p class="section-eyebrow">Riposo e comfort</p>
+    <h2 class="section-title">Le nostre camere</h2>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=85" alt="Camera Ulivo" loading="lazy">
+      </div>
+      <div class="room-body">
+        <h3 class="room-name">Camera Ulivo</h3>
+        <p class="room-desc">Affacciata sul giardino, arredata con mobili d'epoca restaurati a mano. Luce naturale dal mattino alla sera.</p>
+        <div class="room-footer">
+          <span class="room-price">Da €85/notte</span>
+          <a href="#contatti" class="room-link">Scopri →</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=85" alt="Camera Vigneto" loading="lazy">
+      </div>
+      <div class="room-body">
+        <h3 class="room-name">Camera Vigneto</h3>
+        <p class="room-desc">Vista sulle colline e sui filari di Sangiovese. Il tramonto visto da questa finestra è qualcosa che non si dimentica.</p>
+        <div class="room-footer">
+          <span class="room-price">Da €110/notte</span>
+          <a href="#contatti" class="room-link">Scopri →</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=85" alt="Suite Famiglia" loading="lazy">
+      </div>
+      <div class="room-body">
+        <h3 class="room-name">Suite Famiglia</h3>
+        <p class="room-desc">Due camere comunicanti, salottino privato e terrazza. Pensata per famiglie e soggiorni lunghi tra le vigne.</p>
+        <div class="room-footer">
+          <span class="room-price">Da €165/notte</span>
+          <a href="#contatti" class="room-link">Scopri →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CUCINA ═══ -->
+<section class="cucina" id="cucina">
+  <div class="cucina-img">
+    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=85" alt="La nostra cucina" loading="lazy">
+  </div>
+  <div class="cucina-text">
+    <p class="section-eyebrow">Sapori di stagione</p>
+    <h2 class="section-title">La nostra<br><em>cucina</em></h2>
+    <p>Ogni mattina la nonna prepara la pasta fresca. Ogni sera la cena è un racconto — ingredienti dall'orto, ricette di famiglia tramandate a voce bassa, vino dal vigneto accanto.</p>
+    <p>Colazione inclusa. Cena su prenotazione.</p>
+    <a href="#contatti" class="btn-outline-white">Prenota un tavolo →</a>
+  </div>
+</section>
+
+<!-- ═══ ESPERIENZE ═══ -->
+<section class="esperienze" id="esperienze">
+  <div class="esperienze-header">
+    <p class="section-eyebrow">Da vivere insieme</p>
+    <h2 class="section-title">Esperienze in Liguria</h2>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <span class="exp-icon">🍷</span>
+      <h3 class="exp-name">Degustazione Vini</h3>
+      <p class="exp-desc">Visita in cantina con assaggio guidato di Chianti, Brunello e Super Toscani selezionati. Il sommelier di casa racconta ogni sorso.</p>
+    </div>
+    <div class="exp-card reveal">
+      <span class="exp-icon">🌾</span>
+      <h3 class="exp-name">Passeggiate nei Vigneti</h3>
+      <p class="exp-desc">Itinerari a piedi tra i filari con raccolta stagionale. In autunno potrete partecipare alla vendemmia con la famiglia.</p>
+    </div>
+    <div class="exp-card reveal">
+      <span class="exp-icon">🍝</span>
+      <h3 class="exp-name">Corsi di Cucina</h3>
+      <p class="exp-desc">Imparate a fare la pici, la ribollita e il cantuccio direttamente dalla nonna. Un segreto di famiglia per ogni ospite.</p>
+    </div>
+    <div class="exp-card reveal">
+      <span class="exp-icon">🚴</span>
+      <h3 class="exp-name">Bici & Val d'Orcia</h3>
+      <p class="exp-desc">Biciclette a disposizione per esplorare le strade bianche tra cipressi e calanchi. Mappa e cestino da picnic inclusi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIANZE ═══ -->
+<section class="testimonianze">
+  <div class="testi-header">
+    <p class="section-eyebrow">Lo dicono i nostri ospiti</p>
+    <h2 class="section-title">Ogni ritorno è un abbraccio</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <p class="testi-stars">★★★★★</p>
+      <p class="testi-text">"Ci siamo sentiti davvero a casa. La cena con la famiglia, la colazione in giardino, le camere curate nei minimi dettagli. Torneremo certamente."</p>
+      <p class="testi-author">Marta & Luca</p>
+      <p class="testi-origin">Milano, Italia</p>
+    </div>
+    <div class="testi-card reveal">
+      <p class="testi-stars">★★★★★</p>
+      <p class="testi-text">"Un posto magico. La pici fatta a mano, i tramonti sui vigneti, l'aria che sa di lavanda. Staccare dalla città non è mai stato così semplice."</p>
+      <p class="testi-author">Sophie & Paul</p>
+      <p class="testi-origin">Lyon, France</p>
+    </div>
+    <div class="testi-card reveal">
+      <p class="testi-stars">★★★★★</p>
+      <p class="testi-text">"Genuinità rara. Nessun fronzolo, tutto sostanza. La famiglia Bianchi ha il dono dell'accoglienza vera. Un'esperienza che non si dimentica."</p>
+      <p class="testi-author">Roberto C.</p>
+      <p class="testi-origin">Roma, Italia</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTATTI ═══ -->
+<section class="contatti" id="contatti">
+  <div class="contatti-info">
+    <p class="section-eyebrow">Siamo qui per voi</p>
+    <h2>Prenota il tuo<br>soggiorno</h2>
+    <div class="contact-item">
+      <span class="ci-icon">📞</span>
+      <div>
+        <strong>Telefono</strong>
+        <p>+39 0577 123 456</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="ci-icon">✉️</span>
+      <div>
+        <strong>Email</strong>
+        <p>info@hotel_la_balnearia_alassio.it</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <span class="ci-icon">📍</span>
+      <div>
+        <strong>Dove siamo</strong>
+        <p>Via dei Cipressi 14, 53024 Alassio</p>
+      </div>
+    </div>
+  </div>
+  <div class="booking-form reveal">
+    <h3>Richiesta di prenotazione</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" placeholder="Il vostro nome">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="email@esempio.it">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Arrivo</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Partenza</label>
+        <input type="date">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Ospiti</label>
+      <select>
+        <option>1 ospite</option>
+        <option>2 ospiti</option>
+        <option selected>3–4 ospiti</option>
+        <option>Famiglia con bambini</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Messaggio</label>
+      <textarea rows="3" placeholder="Allergie alimentari, occasioni speciali, richieste particolari..."></textarea>
+    </div>
+    <button class="btn-submit">Invia richiesta →</button>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo" style="color:white">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 3C10 7 5 11 5 15.5C5 20.2 9.2 24 14 24s9-3.8 9-8.5C23 11 18 7 14 3z" fill="#6B8F5E"/>
+        <path d="M14 3C14 9 11.5 15 14 20" stroke="#3D6B4F" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Hotel La Balnearia Alassio
+    </a>
+    <p class="footer-tagline">Tre generazioni di accoglienza toscana, dal 1952. Nel cuore di Alassio, tra le vigne del Brunello.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Esplora</h4>
+    <a href="#storia">La nostra storia</a>
+    <a href="#camere">Le camere</a>
+    <a href="#cucina">La cucina</a>
+    <a href="#esperienze">Esperienze</a>
+    <a href="#contatti">Contatti</a>
+  </div>
+  <div class="footer-col">
+    <h4>Contatti</h4>
+    <a href="tel:+390577123456">+39 0577 123 456</a>
+    <a href="mailto:info@hotel_la_balnearia_alassio.it">info@hotel_la_balnearia_alassio.it</a>
+    <a href="#">Via dei Cipressi 14, Alassio</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  © 2025 Hotel La Balnearia Alassio — Tutti i diritti riservati &nbsp;·&nbsp; <em>Fatto con amore in Liguria</em>
+</div>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Scroll reveal with stagger
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+      const idx = Array.from(siblings).indexOf(entry.target);
+      entry.target.style.transitionDelay = `${idx * 0.12}s`;
+      entry.target.classList.add('visible');
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.14 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
